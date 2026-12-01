@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SM-TEST | कक्षा 10 इतिहास - यूरोप में राष्ट्रवाद</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --primary-light: #3b82f6;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --correct-bg: #dcfce7;
+            --correct-border: #22c55e;
+            --correct-text: #15803d;
+            --wrong-bg: #fee2e2;
+            --wrong-border: #ef4444;
+            --wrong-text: #b91c1c;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Noto Sans Devanagari', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+            color: white;
+            padding: 1.5rem 1rem;
+            text-align: center;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 900px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .badge {
+            background: #facc15;
+            color: #1e3a8a;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+        }
+
+        .score-board {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        header h1 {
+            font-size: 1.4rem;
+            margin-top: 8px;
+        }
+
+        header p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--card-bg);
+            padding: 1rem;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 0.6rem 1.2rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.95rem;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #1d4ed8;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: #eff6ff;
+        }
+
+        .question-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.25rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .q-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #0f172a;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .q-num-badge {
+            background: #eff6ff;
+            color: var(--primary);
+            border: 1px solid #bfdbfe;
+            font-weight: 700;
+            padding: 2px 10px;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            white-space: nowrap;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.75rem;
+        }
+
+        @media (min-width: 640px) {
+            .options-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .option-btn {
+            text-align: left;
+            padding: 0.85rem 1rem;
+            border: 1.5px solid var(--border);
+            border-radius: 8px;
+            background: #fff;
+            cursor: pointer;
+            font-size: 1rem;
+            color: var(--text);
+            transition: all 0.15s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            border-color: var(--primary-light);
+            background: #f0f9ff;
+        }
+
+        .option-btn:disabled {
+            cursor: default;
+        }
+
+        .option-btn.correct {
+            background-color: var(--correct-bg);
+            border-color: var(--correct-border);
+            color: var(--correct-text);
+            font-weight: 600;
+        }
+
+        .option-btn.wrong {
+            background-color: var(--wrong-bg);
+            border-color: var(--wrong-border);
+            color: var(--wrong-text);
+        }
+
+        .opt-label {
+            font-weight: 700;
+            min-width: 24px;
+        }
+
+        .explanation {
+            margin-top: 0.85rem;
+            padding: 0.75rem 1rem;
+            background: #f1f5f9;
+            border-left: 4px solid var(--primary);
+            border-radius: 4px;
+            font-size: 0.9rem;
+            display: none;
+        }
+
+        .result-modal {
+            display: none;
+            background: var(--card-bg);
+            border: 2px solid var(--primary);
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .result-modal h2 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .result-stats {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 1.5rem 0;
+            flex-wrap: wrap;
+        }
+
+        .stat-box {
+            padding: 1rem 1.5rem;
+            border-radius: 10px;
+            background: #f8fafc;
+            border: 1px solid var(--border);
+        }
+
+        .stat-val {
+            font-size: 1.5rem;
+            font-weight: 700;
+            display: block;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-top">
+        <span class="badge">CODE: SM-TEST</span>
+        <div class="score-board">
+            हल किए गए: <span id="attempted">0</span>/50 | सही: <span id="score">0</span>
+        </div>
+    </div>
+    <h1>बिहार बोर्ड कक्षा 10वीं - इतिहास (PYQ स्पेशल टेस्ट)</h1>
+    <p>अध्याय 1: यूरोप में राष्ट्रवाद (प्रश्न 1 से 50)</p>
+</header>
+
+<div class="container">
+    <div class="controls">
+        <div>
+            <strong>निर्देश:</strong> किसी भी विकल्प पर क्लिक करके तुरंत अपना उत्तर जांचें।
+        </div>
+        <div style="display: flex; gap: 10px;">
+            <button class="btn btn-outline" onclick="showAllAnswers()">सभी उत्तर दिखाएं</button>
+            <button class="btn btn-primary" onclick="resetTest()">टेस्ट रीसेट करें</button>
+        </div>
+    </div>
+
+    <div id="result-box" class="result-modal">
+        <h2>टेस्ट परिणाम (SM-TEST)</h2>
+        <p>आपने सभी 50 प्रश्नों (1 से 50) का अभ्यास पूरा कर लिया है!</p>
+        <div class="result-stats">
+            <div class="stat-box">
+                <span class="stat-val" style="color: #16a34a;" id="final-correct">0</span>
+                सही उत्तर
+            </div>
+            <div class="stat-box">
+                <span class="stat-val" style="color: #dc2626;" id="final-wrong">0</span>
+                गलत उत्तर
+            </div>
+            <div class="stat-box">
+                <span class="stat-val" style="color: #1e3a8a;" id="final-percent">0%</span>
+                प्रतिशत
+            </div>
+        </div>
+        <button class="btn btn-primary" onclick="resetTest()">पुनः प्रयास करें</button>
+    </div>
+
+    <div id="quiz-container"></div>
+</div>
+
+<footer>
+    SM-TEST | Bihar Board Class 10 History PYQ Practice Set (Q.1 - Q.50)
+</footer>
+
+<script>
+const questions = [
+    { num: 1, q: "'यंग यूरोप' की स्थापना किसने की थी?", options: ["काबूर ने", "मेजिनी ने", "बिस्मार्क ने", "गैरीबाल्डी ने"], ans: 1 },
+    { num: 2, q: "'यंग इटली' की स्थापना किसने की थी?", options: ["गैरीबाल्डी", "मेजिनी", "बिस्मार्क", "काबूर"], ans: 1 },
+    { num: 3, q: "यूनान के स्वतंत्रता संग्राम में किसकी पराजय हुई?", options: ["रूस की", "तुर्की की", "यूनान की", "फ्रांस की"], ans: 1 },
+    { num: 4, q: "गैरीबाल्डी पेशे से क्या था?", options: ["सिपाही", "किसान", "जमींदार", "नाविक"], ans: 3 },
+    { num: 5, q: "'काउंट काबूर' को विक्टर इमैनुएल ने किस पद पर नियुक्त किया?", options: ["सेनापति", "फ्रांस में राजदूत", "प्रधानमंत्री", "गृहमंत्री"], ans: 2 },
+    { num: 6, q: "'रक्त एवं लौह' की नीति का अवलंबन किसने किया था?", options: ["मेजिनी", "हिटलर", "बिस्मार्क", "विलियम-I"], ans: 2 },
+    { num: 7, q: "वियना कांग्रेस के द्वारा फ्रांस में किस शासक वंश की पुनर्स्थापना की गई थी?", options: ["हैप्सबर्ग", "आलियां", "बूर्वो (बर्बां)", "जारशाही"], ans: 2 },
+    { num: 8, q: "जर्मन राईन राज्य का निर्माण किसने किया था?", options: ["लुई 18वाँ", "नेपोलियन बोनापार्ट", "नेपोलियन III", "बिस्मार्क"], ans: 1 },
+    { num: 9, q: "मारियान किस देश के राष्ट्रवाद की प्रतीक थी?", options: ["फ्रांस", "रूस", "इटली", "जर्मनी"], ans: 0 },
+    { num: 10, q: "1830 की क्रांति के बाद फ्रांस में किस प्रकार का शासन स्थापित हुआ?", options: ["निरंकुश राजतंत्र", "संघीय शासन व्यवस्था", "गणराज्य", "संवैधानिक राजतंत्र"], ans: 3, note: "1830 की क्रांति के बाद लुई फिलिप के नेतृत्व में संवैधानिक राजतंत्र आया था।" },
+    { num: 11, q: "फ्रैंकफर्ट की संधि कब हुई?", options: ["1871", "1870", "1866", "1864"], ans: 0 },
+    { num: 12, q: "किस युद्ध के बाद जर्मनी का एकीकरण पूरा हुआ?", options: ["प्रशा-डेनमार्क युद्ध", "सीडान का युद्ध", "सेडोवा का युद्ध", "क्रीमिया का युद्ध"], ans: 1 },
+    { num: 13, q: "सन 1870 में फ्रांस और प्रशा के बीच युद्ध कहाँ हुआ था?", options: ["सेडॉन", "सेडोवा", "साइडाइन", "फ्रैंकफर्ट"], ans: 0 },
+    { num: 14, q: "वियना सम्मेलन किस वर्ष हुआ?", options: ["1815", "1820", "1825", "1830"], ans: 0 },
+    { num: 15, q: "वियना किस देश की राजधानी है?", options: ["फ्रांस", "इंग्लैंड", "ऑस्ट्रिया", "रूस"], ans: 2 },
+    { num: 16, q: "राष्ट्रवाद की अवधारणा का जन्म किस घटना से माना जाता है?", options: ["पुनर्जागरण", "धर्मसुधार आंदोलन", "गौरवपूर्ण क्रांति", "फ्रांस की क्रांति"], ans: 3 },
+    { num: 17, q: "नेपोलियन संहिता किस वर्ष लागू की गई?", options: ["1789", "1791", "1801", "1804"], ans: 3 },
+    { num: 18, q: "वियना सम्मेलन (कांग्रेस) का अध्यक्ष कौन था?", options: ["नेपोलियन बोनापार्ट", "लुई अठारहवाँ", "चार्ल्स एलबर्ट", "मेटरनिक"], ans: 3 },
+    { num: 19, q: "काउंट काबूर की मृत्यु किस वर्ष हुई?", options: ["1800", "1861", "1864", "1866"], ans: 1 },
+    { num: 20, q: "इटली और जर्मनी के एकीकरण का विरोधी कौन था?", options: ["ऑस्ट्रिया", "फ्रांस", "ब्रिटेन", "रूस"], ans: 0 },
+    { num: 21, q: "'लाल कुर्ती' (Red Shirts) का गठन किसने किया था?", options: ["मेजिनी", "काबूर", "गैरीबाल्डी", "बिस्मार्क"], ans: 2 },
+    { num: 22, q: "जर्मनी का एकीकरण किस वर्ष पूर्ण हुआ?", options: ["1866", "1864", "1870", "1871"], ans: 3 },
+    { num: 23, q: "जॉल्वेराइन (Zollverein) शुल्क संघ की स्थापना किस वर्ष हुई?", options: ["1830", "1832", "1834", "1836"], ans: 2 },
+    { num: 24, q: "'यूरोपीय सभ्यता का पालना' किस देश को कहा जाता था?", options: ["इटली", "फ्रांस", "इंग्लैंड", "यूनान"], ans: 3 },
+    { num: 25, q: "एड्रयानोपुल की संधि किस वर्ष हुई?", options: ["1829", "1830", "1831", "1832"], ans: 0 },
+    { num: 26, q: "सीडान का युद्ध किनके बीच हुआ था?", options: ["ऑस्ट्रिया-प्रशा", "प्रशा-डेनमार्क", "इटली-रोम", "फ्रांस-प्रशा"], ans: 3 },
+    { num: 27, q: "किस वर्ष यूनान को एक स्वतंत्र राष्ट्र घोषित किया गया?", options: ["1830", "1832", "1834", "1836"], ans: 1 },
+    { num: 28, q: "किस संधि द्वारा जर्मनी का एकीकरण पूरा हुआ?", options: ["फ्रैंकफर्ट की संधि", "वियना संधि", "प्राग की संधि", "वियना कांग्रेस"], ans: 0 },
+    { num: 29, q: "जर्मनिया किस राष्ट्र के राष्ट्रवाद की प्रतीक थी?", options: ["ऑस्ट्रिया", "जर्मनी", "फ्रांस", "रूस"], ans: 1 },
+    { num: 30, q: "काबूर कौन था?", options: ["इटली का राजा", "सार्डिनिया-पीडमॉन्ट का प्रधानमंत्री", "जर्मनी का चांसलर", "फ्रांस का सम्राट"], ans: 1 },
+    { num: 31, q: "यूरोप का मरीज किसे कहा जाता था?", options: ["तुर्की को", "इटली को", "इंग्लैंड को", "फ्रांस को"], ans: 0 },
+    { num: 32, q: "कार्बोनरी संगठन किस वर्ष स्थापित हुआ था?", options: ["1810 में", "1815 में", "1830 में", "1848 में"], ans: 0 },
+    { num: 33, q: "1829 की एड्रयानोपुल की संधि किस देश के साथ हुई थी?", options: ["रूस और तुर्की", "यूनान और तुर्की", "फ्रांस और रूस", "ब्रिटेन और ऑस्ट्रिया"], ans: 0 },
+    { num: 34, q: "सेडोवा के युद्ध में किसकी हार हुई थी?", options: ["ऑस्ट्रिया की", "प्रशा की", "फ्रांस की", "इटली की"], ans: 0 },
+    { num: 35, q: "जुलाई 1830 की क्रांति का मुख्य कारण क्या था?", options: ["चार्ल्स दशम द्वारा चार अध्यादेश जारी करना", "मेटरनिक का पतन", "नेपोलियन का पतन", "लुई फिलिप की नीति"], ans: 0 },
+    { num: 36, q: "औद्योगिक क्रांति सर्वप्रथम किस देश में शुरू हुई थी?", options: ["फ्रांस", "जर्मनी", "इंग्लैंड", "इटली"], ans: 2 },
+    { num: 37, q: "फ्रांस में किस शासन वंश की पुनः स्थापना वियना कांग्रेस द्वारा की गई थी?", options: ["बूर्वो वंश", "ऑर्लेअंस वंश", "हैप्सबर्ग वंश", "रोमानोव वंश"], ans: 0 },
+    { num: 38, q: "प्राग की संधि (ऑस्ट्रिया-प्रशा युद्ध समाप्ति) कब हुई?", options: ["1871", "1870", "1866", "1864"], ans: 2 },
+    { num: 39, q: "बिस्मार्क क्या था?", options: ["कवि", "नाटककार", "कूटनीतिज्ञ", "संगीतकार"], ans: 2 },
+    { num: 40, q: "रक्त और लौह की नीति का प्रतिपादन किसने किया?", options: ["मेजिनी", "हिटलर", "बिस्मार्क", "विलियम प्रथम"], ans: 2 },
+    { num: 41, q: "इटली के एकीकरण का मसीहा किसे कहा जाता है?", options: ["मेजिनी", "काबूर", "गैरीबाल्डी", "नेपोलियन"], ans: 0 },
+    { num: 42, q: "हंगरी की भाषा क्या थी?", options: ["इतालवी", "मग्यार (Magyar)", "पोलिश", "फ्रेंच"], ans: 1 },
+    { num: 43, q: "यूनान के राष्ट्रवादियों ने स्वतंत्रता संग्राम कब शुरू किया?", options: ["1820", "1821", "1830", "1832"], ans: 1 },
+    { num: 44, q: "पोलैंड के स्वतंत्रता आंदोलन को किस देश ने कुचल दिया?", options: ["रूस", "ऑस्ट्रिया", "ब्रिटेन", "फ्रांस"], ans: 0 },
+    { num: 45, q: "चार्टिस्ट आंदोलन कहाँ हुआ था?", options: ["फ्रांस में", "ऑस्ट्रिया में", "इंग्लैंड में", "जर्मनी में"], ans: 2 },
+    { num: 46, q: "'कार्ल मार्क्स' का जन्म कहाँ हुआ था?", options: ["जर्मनी", "इंग्लैंड", "फ्रांस", "रूस"], ans: 0 },
+    { num: 47, q: "जर्मनी के एकीकरण के लिए मुख्य रूप से कौन उत्तरदायी था?", options: ["काउंट काबूर", "बिस्मार्क", "गैरीबाल्डी", "मेजिनी"], ans: 1 },
+    { num: 48, q: "1830 की क्रांति के बाद फ्रांस में किस राजा को गद्दी सौंपी गई?", options: ["लुई फिलिप", "चार्ल्स दशम", "लुई 18वाँ", "नेपोलियन तृतीय"], ans: 0 },
+    { num: 49, q: "नेपोलियन की अंतिम पराजय किस वर्ष हुई थी?", options: ["1814", "1815", "1820", "1830"], ans: 1, note: "1815 में वाटरलू के युद्ध में नेपोलियन की अंतिम हार हुई थी।" },
+    { num: 50, q: "'मेटरनिक व्यवस्था' का मुख्य उद्देश्य क्या था?", options: ["प्रजातंत्र की स्थापना", "रूढ़िवादी व्यवस्था की पुनः स्थापना", "राष्ट्रवाद का प्रसार", "समाजवाद को बढ़ावा देना"], ans: 1 }
+];
+
+let score = 0;
+let attempted = 0;
+const labels = ['A', 'B', 'C', 'D'];
+
+function renderQuiz() {
+    const container = document.getElementById('quiz-container');
+    container.innerHTML = '';
+
+    questions.forEach((item, qIndex) => {
+        const card = document.createElement('div');
+        card.className = 'question-card';
+        card.id = `q-card-${qIndex}`;
+
+        let optionsHTML = '';
+        item.options.forEach((opt, optIndex) => {
+            optionsHTML += `
+                <button class="option-btn" id="opt-${qIndex}-${optIndex}" onclick="checkAnswer(${qIndex}, ${optIndex})">
+                    <span class="opt-label">(${labels[optIndex]})</span>
+                    <span>${opt}</span>
+                </button>
+            `;
+        });
+
+        card.innerHTML = `
+            <div class="q-title">
+                <span class="q-num-badge">Q.${item.num}</span>
+                <span>${item.q}</span>
+            </div>
+            <div class="options-grid">${optionsHTML}</div>
+            <div class="explanation" id="exp-${qIndex}">
+                <strong>सही उत्तर:</strong> (${labels[item.ans]}) ${item.options[item.ans]}
+                ${item.note ? `<br><small>${item.note}</small>` : ''}
+            </div>
+        `;
+        container.appendChild(card);
+    });
+}
+
+function checkAnswer(qIndex, selectedIndex) {
+    const item = questions[qIndex];
+    const buttons = document.querySelectorAll(`#q-card-${qIndex} .option-btn`);
+    
+    buttons.forEach(btn => btn.disabled = true);
+
+    const selectedBtn = document.getElementById(`opt-${qIndex}-${selectedIndex}`);
+    const correctBtn = document.getElementById(`opt-${qIndex}-${item.ans}`);
+    const expBox = document.getElementById(`exp-${qIndex}`);
+
+    attempted++;
+    if (selectedIndex === item.ans) {
+        selectedBtn.classList.add('correct');
+        score++;
+    } else {
+        selectedBtn.classList.add('wrong');
+        correctBtn.classList.add('correct');
+    }
+
+    expBox.style.display = 'block';
+    updateScoreBoard();
+
+    if (attempted === questions.length) {
+        showFinalResult();
+    }
+}
+
+function updateScoreBoard() {
+    document.getElementById('attempted').innerText = attempted;
+    document.getElementById('score').innerText = score;
+}
+
+function showFinalResult() {
+    const resultBox = document.getElementById('result-box');
+    const wrong = questions.length - score;
+    const percent = Math.round((score / questions.length) * 100);
+
+    document.getElementById('final-correct').innerText = score;
+    document.getElementById('final-wrong').innerText = wrong;
+    document.getElementById('final-percent').innerText = percent + '%';
+
+    resultBox.style.display = 'block';
+    resultBox.scrollIntoView({ behavior: 'smooth' });
+}
+
+function showAllAnswers() {
+    questions.forEach((item, qIndex) => {
+        const buttons = document.querySelectorAll(`#q-card-${qIndex} .option-btn`);
+        buttons.forEach(btn => btn.disabled = true);
+        const correctBtn = document.getElementById(`opt-${qIndex}-${item.ans}`);
+        correctBtn.classList.add('correct');
+        document.getElementById(`exp-${qIndex}`).style.display = 'block';
+    });
+}
+
+function resetTest() {
+    score = 0;
+    attempted = 0;
+    updateScoreBoard();
+    document.getElementById('result-box').style.display = 'none';
+    renderQuiz();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// Initialize
+renderQuiz();
+</script>
+
+</body>
+</html>
